@@ -32,17 +32,28 @@
 <body>
 <main class="get">
 <img class="get-icon" src="../icon.png" alt="모금이 앱 아이콘">
-<h1>모금이</h1>
-<p class="sub">물 마시는 걸 자꾸 까먹는 사람용 💧<br>Forget to drink water? Tap once per sip.</p>
+<h1 data-en="Mogeumi">모금이</h1>
+<p class="sub" data-en="Forget to drink water? Tap once per sip 💧">물 마시는 걸 자꾸 까먹는 사람용 💧<br>Forget to drink water? Tap once per sip.</p>
 <div class="stores">
   <a class="store" href="https://apps.apple.com/app/id6828741253">
-    <span class="store-small">iPhone · Apple Watch</span>App Store에서 받기
+    <span class="store-small">iPhone · Apple Watch</span><span data-en="Download on the App Store">App Store에서 받기</span>
   </a>
   <a class="store" href="https://play.google.com/store/apps/details?id=com.bkhj.waterapp">
-    <span class="store-small">Android</span>Google Play에서 받기
+    <span class="store-small">Android</span><span data-en="Get it on Google Play">Google Play에서 받기</span>
   </a>
 </div>
-<p class="sub"><a href="../">모금이 소개 · 자주 묻는 질문</a></p>
+<p class="sub"><a href="../" data-en="About Mogeumi · FAQ" data-en-href="../#en">모금이 소개 · 자주 묻는 질문</a></p>
 </main>
+<script>
+// 한국어가 아닌 브라우저에서는 영어로 보인다.
+(function () {
+  var lang = (navigator.languages && navigator.languages[0]) || navigator.language || "ko";
+  if (/^ko/i.test(lang)) return;
+  document.documentElement.lang = "en";
+  document.title = "Get Mogeumi: Sip Water Tracker";
+  document.querySelectorAll("[data-en]").forEach(function (el) { el.textContent = el.getAttribute("data-en"); });
+  document.querySelectorAll("[data-en-href]").forEach(function (el) { el.setAttribute("href", el.getAttribute("data-en-href")); });
+})();
+</script>
 </body>
 </html>
