@@ -1,4 +1,4 @@
-# Hyeonjae Kim Apps
+# BKHJ Apps
 
 앱 지원 페이지와 개인정보 처리방침 (GitHub Pages).
 
